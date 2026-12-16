@@ -1,0 +1,27 @@
+name:
+
+on:
+ workflow_dispatch:
+
+jobs:
+  test-cache:
+    name: job to test the cache
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/cache@v6
+        id: generateCache
+        with: 
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-${{ hashFiles('**/requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+      - run: pip install -r requirements.txt
+      - name: confirm cache
+        if: steps.generateCache.outputs.cache == 'true'
+        run: echo cache entry found!
+        
+        
+      
+      
+ 
